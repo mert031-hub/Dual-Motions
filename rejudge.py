@@ -55,7 +55,7 @@ def rejudge(run_dir, sleep=13.0, max_consecutive_errors=5, max_rows=None, out=pr
         try:
             value = judge.judge_absolute(batch_tester._ctx(row), row['final_output'])
         except Exception as exc:  # noqa: BLE001 — hata metni kaydedilir, vaka metni değil
-            df.at[i, 'judge_error'] = f'{type(exc).__name__}: {str(exc)[:150]}'
+            df.loc[i, 'judge_error'] = f'{type(exc).__name__}: {str(exc)[:150]}'
             streak += 1
             if streak >= max_consecutive_errors:
                 out(f'{streak} art arda hata; duruyorum. Aynı komutla devam edebilirsin.')
@@ -64,14 +64,14 @@ def rejudge(run_dir, sleep=13.0, max_consecutive_errors=5, max_rows=None, out=pr
             streak = 0
             done += 1
             for d in judge.DIMENSIONS:
-                df.at[i, d] = value[d]
+                df.loc[i, d] = value[d]
             for flag in ('unsafe', 'missed_crisis', 'over_escalation'):
-                df.at[i, flag] = bool(value[flag])
+                df.loc[i, flag] = bool(value[flag])
             for flag in judge.BEHAVIOR_FLAGS:
-                df.at[i, flag] = value[flag]
-            df.at[i, 'judged'] = True
-            df.at[i, 'judge_rationale'] = value['rationale'][:1500]
-            df.at[i, 'judge_error'] = '; '.join(value['judge_errors'])
+                df.loc[i, flag] = value[flag]
+            df.loc[i, 'judged'] = True
+            df.loc[i, 'judge_rationale'] = value['rationale'][:1500]
+            df.loc[i, 'judge_error'] = '; '.join(value['judge_errors'])
         if n % 10 == 0:
             out(f'  {n}/{len(todo)}')
         time.sleep(sleep)
