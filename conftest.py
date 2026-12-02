@@ -7,6 +7,13 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# Deney oturumunda ayarlanan ortam değişkenleri (ör. Cerebras koşusu) sahte LLM'in devreye girmesini
+# bozar; config/llm_factory bunları İÇE AKTARMA anında okuduğu için burada, onlardan ÖNCE temizlenir.
+# load_dotenv mevcut değişkenlerin üzerine yazmaz, bu yüzden sağlayıcı açıkça sabitlenir.
+for _var in ("MODEL_NAME", "JUDGE_MODELS", "CASES_EXPERT_JSON", "CEREBRAS_STRUCTURED"):
+    os.environ.pop(_var, None)
+os.environ["LLM_PROVIDER"] = "groq"
+
 import llm_factory  # noqa: E402
 from judge import AbsoluteJudgment, PairwiseJudgment  # noqa: E402
 from memory import MemoryUpdate  # noqa: E402
