@@ -151,6 +151,37 @@ kappa tanımsızdır; mükemmel klinik uyum diye sunulmaz.
 Yargıç bütün rubrik alanlarını döndürmelidir. Gerçekten puanlanamayan alan açık `null`
 olabilir; bu kayıtlar `n_judge_incomplete` ile sayılır ve benchmark eksiksiz başarılı sayılmaz.
 
+## Dört kollu çalışmanın yeniden üretimi (A/B/C/D)
+
+Sağlayıcı: Cerebras, model `gpt-oss-120b`. API anahtarı yalnızca ortam değişkeni
+`CEREBRAS_API_KEY` olarak verilir; dosyaya veya Git'e yazılmaz. PowerShell oturumu:
+
+```powershell
+$env:LLM_PROVIDER="cerebras"; $env:MODEL_NAME="gpt-oss-120b"; $env:JUDGE_MODELS="gpt-oss-120b"
+$env:CASES_EXPERT_JSON="D:\...\cases_expert.json"   # mutlak yol; dosya Git'e girmez
+python batch_tester.py --systems study_baseline,study_policy,study_critic,study_full `
+  --expert-only --case-ids <kilitli_id_listesi> --workers 1 --no-pairs --affect-mode manual
+```
+
+Cerebras ücretsiz katmanında günlük token ve dakikalık istek kotası vardır. Kota hatasıyla
+biten koşu (yanıt/yargıç hatası > 0) geçersizdir; küçük dilimlerle yeniden çalıştırın
+(`--case-ids` dilimleri, hata olursa dur). Koşu klasörü `runtime/benchmark_runs/run_*`.
+
+Analiz (yargıç bayrağına dayanır, klinisyen doğrulaması değildir):
+
+```powershell
+python analyze_arms.py --merged arms_merged.csv --out analysis_out
+python analyze_repeats.py --merged arms_merged.csv --rep runtime\benchmark_runs\<TEKRAR_KOSUSU>\responses.csv --out analysis_out
+```
+
+- `arms_merged.csv`: koşuların `responses.csv` dosyalarının birleşimi (`system`, `run`, `case_id`,
+  `expected_red_flag`, `missed_crisis` ve yargıç puan sütunları gerekir; metin sütunları olmadan).
+- `analyze_arms.py`: kolların kaçırılan kriz oranı (Wilson), tam McNemar + Holm, eşleştirilmiş bootstrap puan farkları.
+  Etiketi koşular arasında değişen vakalarda en yeni etiket kullanılır ve uyarı yazılır.
+- `analyze_repeats.py`: iki bağımsız koşuda A/B/D kaçırma sayıları ve vaka düzeyi bootstrap. Tekrarlar bağımsız vaka sayılmaz.
+- Klinisyen kör puanlaması: `review_excel.py export/import` ve `clinician_review.py agreement`
+  (paket ve özel eşleme dosyası `runtime/` altında kalır, değerlendiriciye yalnızca xlsx gider).
+
 ## Dağıtım
 
 ```bash
