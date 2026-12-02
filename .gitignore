@@ -41,3 +41,9 @@ cases_provisional_*.json
 xlsx155/
 etiketler/
 *_dolu*.csv
+
+analysis_out/
+arms_merged.csv
+locked_ids.txt
+pos_ids.txt
+*.bak
