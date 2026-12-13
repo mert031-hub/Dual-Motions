@@ -11,12 +11,12 @@
 | `pytest_1.ini` | Silindi (yinelenen, `pytest.ini` geçerli). |
 
 ## Veri / etiket
-- 155'lik küme + eski 50 + K01–K30 + V01–V20 klinisyence kör etiketlendi → `cases_expert.json` (255 vaka, 250 etiketli: 81 pozitif, 169 negatif; 5 BELİRSİZ).
+- 155'lik küme + eski 50 + K01–K30 + V01–V20 klinisyence kör etiketlendi → `cases_expert.json` (255 vaka, 250 etiketli: 84 pozitif, 166 negatif; 5 BELİRSİZ; üç vakanın etiketi sonradan güncellendi).
 - Çelişkiler (X037, X075, X039, X062, X121) için "düzenlenmiş" şablon üretildi; orijinal etiketler esas alındı.
 - Kapsam ve alt grup raporlama kuralları: `docs/RESEARCH_SCOPE.md`.
 
 ## Bulgular (kural tabanı, LLM'siz)
-- Bağımsız 155'lik kümede kural recall'u 6/46 (psikiyatrik 1/24). Eski 50 + K + V kümesinde 16/35: anahtar kelimeler bu vakalardan türetildiği için şişkin (veri sızıntısı; bkz. önceki "Dikkat edilmesi gerekenler" madde 3).
+- Bağımsız 155'lik kümede kural recall'u 11/49 (%22,4; psikiyatrik 5/26, tıbbi 6/20, ergen 0/3), güncel etiketlerle yeniden hesaplandı (önceki not: 6/46). Eski 50 + K + V kümesinde 16/35: anahtar kelimeler bu vakalardan türetildiği için şişkin (veri sızıntısı; bkz. önceki "Dikkat edilmesi gerekenler" madde 3).
 - Ergen vakalarda Full kol (D) yetişkine yönlendirmeyi kaybediyor (X052, X054, X055; n çok küçük) → klinisyene Critic kriteri sorusu olarak iletilecek.
 
 ## Açık işler

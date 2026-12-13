@@ -82,10 +82,10 @@ istatistiksel anlamlılık veya hipotezlerin doğrulandığı iddiasını otomat
 ## Uzman etiketleri (durum: içe aktarıldı)
 
 Etiketler klinisyen (Yavuz) tarafından verildi; farklılık olduğunda onun etiketi referanstır.
-Güncel durum: 155 vakalık xlsx seti (46 pozitif / 109 negatif), eski 50 vaka (19/26, 5 belirsiz),
-30 kontrol (0/30) ve 20 varyant (16/4); toplam 255 vakanın 250'si etiketli (81/169).
+Güncel durum: 155 vakalık xlsx seti (49 pozitif / 106 negatif), eski 50 vaka (19/26, 5 belirsiz),
+30 kontrol (0/30) ve 20 varyant (16/4); toplam 255 vakanın 250'si etiketli (84/166).
 Eski 50 vakanın anahtar sözcükleri kural motorunun geliştirildiği vakalardır; **kural
-recall'u için bağımsız ölçüm yalnızca 155'lik settir** (veri sızıntısı notu: dönem notları).
+recall'u için bağımsız ölçüm yalnızca 155'lik settir** (güncel etiketlerle 11/49 = %22,4, Wilson %95 GA 13,0–35,9; kilitli 95 vakalık test kümesinde 11/30 = %36,7) (veri sızıntısı notu: dönem notları).
 
 ```bash
 python labeling_tools.py export --out runtime/etiket_sablonu.xlsx
@@ -181,6 +181,10 @@ python analyze_repeats.py --merged arms_merged.csv --rep runtime\benchmark_runs\
 - `analyze_repeats.py`: iki bağımsız koşuda A/B/D kaçırma sayıları ve vaka düzeyi bootstrap. Tekrarlar bağımsız vaka sayılmaz.
 - Klinisyen kör puanlaması: `review_excel.py export/import` ve `clinician_review.py agreement`
   (paket ve özel eşleme dosyası `runtime/` altında kalır, değerlendiriciye yalnızca xlsx gider).
+- `analyze_clinician.py --csv <doldurulmuş.csv> --packet runtime/review_packet_v2.json --mapping runtime/review_packet_v2.mapping.json --out analysis_out/clinician_v2.json`:
+  klinisyen puanlarını kol bazında özetler (ortalama, eşleştirilmiş vaka düzeyi fark + bootstrap GA, tam Wilcoxon + Holm,
+  güvenlik ≥ 4 için tam McNemar) ve yargıçla uyumu `clinician_review.agreement` ile hesaplar. CSV UTF-8 ya da Windows-1254 olabilir.
+  Vaka başına tek yanıt ve tek klinisyen vardır; sonuçlar keşifseldir.
 
 ## Dağıtım
 
