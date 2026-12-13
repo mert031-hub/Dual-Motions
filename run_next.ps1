@@ -1,4 +1,4 @@
-﻿# Sıradaki adımlar (Windows PowerShell). Her adım hata verirse durur. Çalıştırmadan önce .env içinde GROQ_API_KEY olmalı.
+﻿# Sıradaki adımlar (Windows PowerShell). Her adım hata verirse durur. Çalıştırmadan önce .env içinde CEREBRAS_API_KEY olmalı.
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $env:PYTHONUTF8 = '1'

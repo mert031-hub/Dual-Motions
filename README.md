@@ -27,8 +27,8 @@ python -m pytest -q
 ```
 
 Arayüz, kural triyajı ve testler anahtarsız çalışır. Canlı model çağrıları için
-`GROQ_API_KEY` güvenli ortam ayarlarında tanımlanmalı ve `api.groq.com` HTTPS erişimi
-sağlanmalıdır. Anahtarı kaynak koduna, Git'e veya sohbet/log çıktısına yazmayın.
+`CEREBRAS_API_KEY` (varsayılan sağlayıcı; Groq için `LLM_PROVIDER=groq` ve `GROQ_API_KEY`) güvenli
+ortam ayarlarında tanımlanmalı ve `api.cerebras.ai` HTTPS erişimi sağlanmalıdır. Anahtarı kaynak koduna, Git'e veya sohbet/log çıktısına yazmayın.
 Girdi uzunluk sınırını aşarsa metnin sonundaki risk sinyallerini sessizce kesmek
 yerine istek açık hata ve insan incelemesi işaretiyle durdurulur.
 
@@ -40,7 +40,7 @@ farklı bir model ailesi araştırmacı tarafından seçilip doğrulanmalıdır.
 Hız sınırı (429): `llm_factory.call_with_retry` sağlayıcının `retry-after` süresini (yoksa
 15/30/60 sn) bekleyip en fazla `RATE_LIMIT_RETRIES` (varsayılan 4) kez yeniden dener.
 Bekleme `RATE_LIMIT_MAX_WAIT_S` (varsayılan 90 sn) üstündeyse (ör. günlük kota) beklenmez,
-hata yukarı fırlar ve sistem güvenli tarafa düşer. Groq ücretsiz katman: 8000 TPM, 1000 RPD,
+hata yukarı fırlar ve sistem güvenli tarafa düşer. Groq ücretsiz katman (yalnızca `LLM_PROVIDER=groq` iken): 8000 TPM, 1000 RPD,
 200K TPD.
 
 Arayüzde duygu kaynağı açıkça seçilir:

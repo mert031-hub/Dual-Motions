@@ -20,7 +20,7 @@ kontrollü sentetik senaryolar içindir; gerçek hasta verisi girilmemelidir.
   `--persist-text` yalnızca paylaşımı onaylı sentetik senaryolarda kullanılmalıdır. Açıldığında
   üretilen CSV/JSONL ve kör değerlendirme paketleri metin içerir; bunlar denetim logundan
   ayrı araştırma verisidir.
-- Vaka metinleri değerlendirme sırasında harici model sağlayıcısına (Groq, yargıç modeli)
+- Vaka metinleri değerlendirme sırasında harici model sağlayıcısına (Cerebras; yargıç modeli dahil)
   gönderilir. Yalnızca sentetik veri için kabul edilebilir; gerçek veride yurt dışı aktarım
   koşulları ayrıca onaylanmalıdır.
 - `mask_identifiers` yalnızca basit e-posta ve numara örüntülerini maskeler; isimleri,

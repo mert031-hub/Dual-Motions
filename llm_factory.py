@@ -61,16 +61,16 @@ def bounded_invocations(max_attempts=64, max_output_tokens=2048, timeout_s=20):
 
 
 def _provider() -> str:
-    """LLM_PROVIDER=groq (varsayılan) | cerebras. Cerebras ücretsiz katmanı günlük 1M token verir;
+    """LLM_PROVIDER=cerebras (varsayılan) | groq. Cerebras ücretsiz katmanı günlük 1M token verir;
     aynı gpt-oss-120b modelini OpenAI uyumlu uç noktadan sunar."""
-    value = os.getenv("LLM_PROVIDER", "groq").strip().lower()
+    value = os.getenv("LLM_PROVIDER", "cerebras").strip().lower()
     if value not in ("groq", "cerebras"):
-        raise ValueError(f"Bilinmeyen LLM_PROVIDER: {value!r} (groq veya cerebras)")
+        raise ValueError(f"Bilinmeyen LLM_PROVIDER: {value!r} (cerebras veya groq)")
     return value
 
 
 @lru_cache(maxsize=None)
-def _cached_chat_model(model, temperature, timeout, retries, output_limit, provider="groq"):
+def _cached_chat_model(model, temperature, timeout, retries, output_limit, provider="cerebras"):
     options = {'max_tokens': output_limit} if output_limit is not None else {}
     if provider == "cerebras":
         from langchain_openai import ChatOpenAI  # geç import: yalnız bu sağlayıcıda gerekir

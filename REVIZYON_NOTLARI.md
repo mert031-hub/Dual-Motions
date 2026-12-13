@@ -45,7 +45,7 @@
 ## Çalıştırma
 ```bash
 pip install -r requirements.txt
-cp .env.example .env        # GROQ_API_KEY girin
+cp .env.example .env        # CEREBRAS_API_KEY girin
 pytest                      # API gerektirmez
 streamlit run app.py
 python batch_tester.py --max-cases 5 --workers 2   # küçük deneme

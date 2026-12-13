@@ -4,8 +4,13 @@ import pytest
 import llm_factory
 
 
-def test_varsayilan_groq(monkeypatch):
+def test_varsayilan_cerebras(monkeypatch):
     monkeypatch.delenv("LLM_PROVIDER", raising=False)
+    assert llm_factory._provider() == "cerebras"
+
+
+def test_groq_secilebilir(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
     assert llm_factory._provider() == "groq"
 
 

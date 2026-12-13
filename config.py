@@ -28,7 +28,7 @@ def _int(name: str, default: int) -> int:
 # ------------------------------------------------------------------
 # Modeller
 # ------------------------------------------------------------------
-MODEL_NAME: str = os.getenv("MODEL_NAME", "openai/gpt-oss-120b")
+MODEL_NAME: str = os.getenv("MODEL_NAME", "gpt-oss-120b")
 
 # Critic ve semantik trijaj için ayrı model seçilebilir (Critic maliyet/gecikme deneyi: critic_experiment.py).
 # Varsayılan: üretim modeliyle aynı.
